@@ -19,6 +19,24 @@ struct TimingResult {
     long long set_time;
 };
 
+//constants
+const int NUM_SIMULATIONS = 15;
+
+const int CURRENT = 0;
+const int TOTALS = 1;
+
+const int READ_OP   = 0;
+const int SORT_OP   = 1;
+const int INSERT_OP = 2;
+const int DELETE_OP = 3;
+
+const int VECTOR_DS = 0;
+const int LIST_DS   = 1;
+const int SET_DS    = 2;
+
+//3D array
+long long resultsData[2][4][3] = {0};
+
 TimingResult runReadTest(const string& filename) {
     vector<string> vec;
     list<string> lst;
@@ -104,15 +122,15 @@ TimingResult runDeleteTest(vector<string>& vec, list<string>& lst, set<string>& 
     advance(lst_it, lst.size() / 2);
     start = high_resolution_clock::now();
     lst.erase(lst_it);
-    end = high_resolution_clock::now();
-    long long lst_time = duration_cast<nanoseconds>(end - start).count();
+    auto end2 = high_resolution_clock::now();
+    long long lst_time = duration_cast<nanoseconds>(end2 - start).count();
 
     auto st_it = st.begin();
     advance(st_it, st.size() / 2);
     start = high_resolution_clock::now();
     st.erase(st_it);
-    end = high_resolution_clock::now();
-    long long st_time = duration_cast<nanoseconds>(end - start).count();
+    auto end3 = high_resolution_clock::now();
+    long long st_time = duration_cast<nanoseconds>(end3 - start).count();
 
     return {"Delete", vec_time, lst_time, st_time};
 }
@@ -156,6 +174,7 @@ int main() {
     list<string> lst;
     set<string> st;
     string code;
+
     ifstream fin(data_file);
     while (fin >> code) {
         vec.push_back(code);
