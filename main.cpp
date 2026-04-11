@@ -135,8 +135,20 @@ TimingResult runDeleteTest(vector<string>& vec, list<string>& lst, set<string>& 
     return {"Delete", vec_time, lst_time, st_time};
 }
 
-//print using arry
-void printArrayResults() {
+//add current results into totals
+void accumulateResults() {
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (resultsData[CURRENT][i][j] == -1)
+                resultsData[TOTALS][i][j] = -1;
+            else if (resultsData[TOTALS][i][j] != -1)
+                resultsData[TOTALS][i][j] += resultsData[CURRENT][i][j];
+        }
+    }
+}
+
+//print totals
+void printTotals() {
     string ops[4] = {"Read", "Sort", "Insert", "Delete"};
 
     cout << right << setw(12) << "Operation"
@@ -148,10 +160,10 @@ void printArrayResults() {
         cout << right << setw(12) << ops[i];
 
         for (int j = 0; j < 3; j++) {
-            if (resultsData[CURRENT][i][j] == -1)
+            if (resultsData[TOTALS][i][j] == -1)
                 cout << setw(10) << "-1";
             else
-                cout << setw(10) << resultsData[CURRENT][i][j];
+                cout << setw(10) << resultsData[TOTALS][i][j];
         }
 
         cout << endl;
@@ -200,6 +212,9 @@ int main() {
     resultsData[CURRENT][DELETE_OP][LIST_DS]   = delete_res.list_time;
     resultsData[CURRENT][DELETE_OP][SET_DS]    = delete_res.set_time;
 
-    printArrayResults();
+    //accumulate
+    accumulateResults();
+
+    printTotals();
     return 0;
 }
