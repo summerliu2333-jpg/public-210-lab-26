@@ -37,6 +37,14 @@ const int SET_DS    = 2;
 //3D array
 long long resultsData[2][4][3] = {0};
 
+TimingResult runReadTest(const string& filename);
+TimingResult runSortTest(vector<string>& vec, list<string>& lst, set<string>& st);
+TimingResult runInsertTest(vector<string>& vec, list<string>& lst, set<string>& st);
+TimingResult runDeleteTest(vector<string>& vec, list<string>& lst, set<string>& st);
+void clearCurrent();
+void accumulateResults();
+void printAverage();
+
 TimingResult runReadTest(const string& filename) {
     vector<string> vec;
     list<string> lst;
