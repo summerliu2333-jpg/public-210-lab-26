@@ -156,8 +156,8 @@ void accumulateResults() {
     }
 }
 
-//print totals after all runs
-void printTotals() {
+//print average
+void printAverage() {
     string ops[4] = {"Read", "Sort", "Insert", "Delete"};
 
     cout << "Number of simulations: " << NUM_SIMULATIONS << endl;
@@ -173,12 +173,13 @@ void printTotals() {
             if (resultsData[TOTALS][i][j] == -1)
                 cout << setw(10) << "-1";
             else
-                cout << setw(10) << resultsData[TOTALS][i][j];
+                cout << setw(10) << (resultsData[TOTALS][i][j] / NUM_SIMULATIONS);
         }
 
         cout << endl;
     }
 }
+
 
 int main() {
     const string data_file = "codes.txt";
@@ -229,6 +230,6 @@ int main() {
         accumulateResults();
     }
 
-    printTotals();
+    printAverage();
     return 0;
 }
