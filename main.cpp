@@ -135,6 +135,15 @@ TimingResult runDeleteTest(vector<string>& vec, list<string>& lst, set<string>& 
     return {"Delete", vec_time, lst_time, st_time};
 }
 
+//clear current run
+void clearCurrent() {
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 3; j++) {
+            resultsData[CURRENT][i][j] = 0;
+        }
+    }
+}
+
 //add current results into totals
 void accumulateResults() {
     for (int i = 0; i < 4; i++) {
@@ -147,10 +156,11 @@ void accumulateResults() {
     }
 }
 
-//print totals
+//print totals after all runs
 void printTotals() {
     string ops[4] = {"Read", "Sort", "Insert", "Delete"};
 
+    cout << "Number of simulations: " << NUM_SIMULATIONS << endl;
     cout << right << setw(12) << "Operation"
          << setw(10) << "Vector"
          << setw(10) << "List"
@@ -173,47 +183,51 @@ void printTotals() {
 int main() {
     const string data_file = "codes.txt";
 
-    TimingResult read_res = runReadTest(data_file);
+    //run 15 times
+    for (int sim = 0; sim < NUM_SIMULATIONS; sim++) {
+        clearCurrent();
+        TimingResult read_res = runReadTest(data_file);
 
-    //store read result
-    resultsData[CURRENT][READ_OP][VECTOR_DS] = read_res.vector_time;
-    resultsData[CURRENT][READ_OP][LIST_DS]   = read_res.list_time;
-    resultsData[CURRENT][READ_OP][SET_DS]    = read_res.set_time;
+        //store read result
+        resultsData[CURRENT][READ_OP][VECTOR_DS] = read_res.vector_time;
+        resultsData[CURRENT][READ_OP][LIST_DS]   = read_res.list_time;
+        resultsData[CURRENT][READ_OP][SET_DS]    = read_res.set_time;
 
-    vector<string> vec;
-    list<string> lst;
-    set<string> st;
-    string code;
+        vector<string> vec;
+        list<string> lst;
+        set<string> st;
+        string code;
 
-    ifstream fin(data_file);
-    while (fin >> code) {
-        vec.push_back(code);
-        lst.push_back(code);
-        st.insert(code);
+        ifstream fin(data_file);
+        while (fin >> code) {
+            vec.push_back(code);
+            lst.push_back(code);
+            st.insert(code);
+        }
+        fin.close();
+
+        TimingResult sort_res = runSortTest(vec, lst, st);
+
+        //store result
+        resultsData[CURRENT][SORT_OP][VECTOR_DS] = sort_res.vector_time;
+        resultsData[CURRENT][SORT_OP][LIST_DS]   = sort_res.list_time;
+        resultsData[CURRENT][SORT_OP][SET_DS]    = sort_res.set_time;
+
+        TimingResult insert_res = runInsertTest(vec, lst, st);
+
+        resultsData[CURRENT][INSERT_OP][VECTOR_DS] = insert_res.vector_time;
+        resultsData[CURRENT][INSERT_OP][LIST_DS]   = insert_res.list_time;
+        resultsData[CURRENT][INSERT_OP][SET_DS]    = insert_res.set_time;
+
+        TimingResult delete_res = runDeleteTest(vec, lst, st);
+
+        resultsData[CURRENT][DELETE_OP][VECTOR_DS] = delete_res.vector_time;
+        resultsData[CURRENT][DELETE_OP][LIST_DS]   = delete_res.list_time;
+        resultsData[CURRENT][DELETE_OP][SET_DS]    = delete_res.set_time;
+
+        //accumulate
+        accumulateResults();
     }
-    fin.close();
-
-    TimingResult sort_res = runSortTest(vec, lst, st);
-
-    //store result
-    resultsData[CURRENT][SORT_OP][VECTOR_DS] = sort_res.vector_time;
-    resultsData[CURRENT][SORT_OP][LIST_DS]   = sort_res.list_time;
-    resultsData[CURRENT][SORT_OP][SET_DS]    = sort_res.set_time;
-
-    TimingResult insert_res = runInsertTest(vec, lst, st);
-
-    resultsData[CURRENT][INSERT_OP][VECTOR_DS] = insert_res.vector_time;
-    resultsData[CURRENT][INSERT_OP][LIST_DS]   = insert_res.list_time;
-    resultsData[CURRENT][INSERT_OP][SET_DS]    = insert_res.set_time;
-
-    TimingResult delete_res = runDeleteTest(vec, lst, st);
-
-    resultsData[CURRENT][DELETE_OP][VECTOR_DS] = delete_res.vector_time;
-    resultsData[CURRENT][DELETE_OP][LIST_DS]   = delete_res.list_time;
-    resultsData[CURRENT][DELETE_OP][SET_DS]    = delete_res.set_time;
-
-    //accumulate
-    accumulateResults();
 
     printTotals();
     return 0;
