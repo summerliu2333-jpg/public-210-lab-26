@@ -135,29 +135,24 @@ TimingResult runDeleteTest(vector<string>& vec, list<string>& lst, set<string>& 
     return {"Delete", vec_time, lst_time, st_time};
 }
 
-void printResults(const vector<TimingResult>& results) {
+//print using arry
+void printArrayResults() {
+    string ops[4] = {"Read", "Sort", "Insert", "Delete"};
+
     cout << right << setw(12) << "Operation"
          << setw(10) << "Vector"
          << setw(10) << "List"
          << setw(10) << "Set" << endl;
 
-    for (const auto& res : results) {
-        cout << right << setw(12) << res.operation;
+    for (int i = 0; i < 4; i++) {
+        cout << right << setw(12) << ops[i];
 
-        if (res.vector_time == -1)
-            cout << setw(10) << "-1";
-        else
-            cout << setw(10) << res.vector_time;
-
-        if (res.list_time == -1)
-            cout << setw(10) << "-1";
-        else
-            cout << setw(10) << res.list_time;
-
-        if (res.set_time == -1)
-            cout << setw(10) << "-1";
-        else
-            cout << setw(10) << res.set_time;
+        for (int j = 0; j < 3; j++) {
+            if (resultsData[CURRENT][i][j] == -1)
+                cout << setw(10) << "-1";
+            else
+                cout << setw(10) << resultsData[CURRENT][i][j];
+        }
 
         cout << endl;
     }
@@ -165,10 +160,13 @@ void printResults(const vector<TimingResult>& results) {
 
 int main() {
     const string data_file = "codes.txt";
-    vector<TimingResult> results;
 
     TimingResult read_res = runReadTest(data_file);
-    results.push_back(read_res);
+
+    //store read result
+    resultsData[CURRENT][READ_OP][VECTOR_DS] = read_res.vector_time;
+    resultsData[CURRENT][READ_OP][LIST_DS]   = read_res.list_time;
+    resultsData[CURRENT][READ_OP][SET_DS]    = read_res.set_time;
 
     vector<string> vec;
     list<string> lst;
@@ -184,15 +182,24 @@ int main() {
     fin.close();
 
     TimingResult sort_res = runSortTest(vec, lst, st);
-    results.push_back(sort_res);
+
+    //store result
+    resultsData[CURRENT][SORT_OP][VECTOR_DS] = sort_res.vector_time;
+    resultsData[CURRENT][SORT_OP][LIST_DS]   = sort_res.list_time;
+    resultsData[CURRENT][SORT_OP][SET_DS]    = sort_res.set_time;
 
     TimingResult insert_res = runInsertTest(vec, lst, st);
-    results.push_back(insert_res);
+
+    resultsData[CURRENT][INSERT_OP][VECTOR_DS] = insert_res.vector_time;
+    resultsData[CURRENT][INSERT_OP][LIST_DS]   = insert_res.list_time;
+    resultsData[CURRENT][INSERT_OP][SET_DS]    = insert_res.set_time;
 
     TimingResult delete_res = runDeleteTest(vec, lst, st);
-    results.push_back(delete_res);
 
-    printResults(results);
+    resultsData[CURRENT][DELETE_OP][VECTOR_DS] = delete_res.vector_time;
+    resultsData[CURRENT][DELETE_OP][LIST_DS]   = delete_res.list_time;
+    resultsData[CURRENT][DELETE_OP][SET_DS]    = delete_res.set_time;
 
+    printArrayResults();
     return 0;
 }
